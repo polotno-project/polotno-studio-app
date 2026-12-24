@@ -43,6 +43,8 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          # Usage counts (src/main/usage.ts); unset = off.
+          MAIN_VITE_PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
           # Source maps for the renderer bundle exceed Node's default heap on
           # the 7 GB macos-14 runner (electron-vite build aborted with OOM).
           NODE_OPTIONS: --max-old-space-size=6144
