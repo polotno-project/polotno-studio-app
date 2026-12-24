@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, windows-latest, ubuntu-latest]
+        os: [macos-latest, windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -43,8 +43,10 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          # Usage counts (src/main/usage.ts); unset = off.
+          MAIN_VITE_PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
           # Source maps for the renderer bundle exceed Node's default heap on
-          # the 7 GB macos-14 runner (electron-vite build aborted with OOM).
+          # the 7 GB macOS runner (electron-vite build aborted with OOM).
           NODE_OPTIONS: --max-old-space-size=6144
       # rpmbuild for the rpm target, bsdtar for the pacman target.
       - name: Linux packaging tools

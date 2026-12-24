@@ -26,6 +26,10 @@ function readSettings(): Settings {
   }
 }
 
+export function hasMcpToken(): boolean {
+  return Boolean(readSettings().mcpToken)
+}
+
 export function getMcpToken(): string {
   const settings = readSettings()
   if (settings.mcpToken) return settings.mcpToken

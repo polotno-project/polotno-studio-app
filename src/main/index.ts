@@ -11,6 +11,7 @@ import { runCli } from './cli'
 import { initUpdater } from './updater'
 import { migrateDraftsToLibrary, watchLibrary } from './library'
 import { initSentry } from './sentry'
+import { initUsage } from './usage'
 import { registerBackgroundHostScheme } from './background-host'
 
 // Headless CLI subcommands (stage 3) branch before any window or lock exists,
@@ -27,6 +28,7 @@ if (CLI_COMMANDS.has(cliArgs[0])) {
   app.quit()
 } else {
   initSentry()
+  initUsage()
   registerBackgroundHostScheme()
 
   // macOS delivers double-clicked files via open-file (possibly before ready).

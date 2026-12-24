@@ -32,6 +32,13 @@ without it report nothing. With `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and
 from `out/`. The release workflow reads the `SENTRY_DSN` and
 `SENTRY_AUTH_TOKEN` secrets and the `SENTRY_ORG` / `SENTRY_PROJECT` variables.
 
+Usage counts go to [Plausible](https://plausible.io) when the build has
+`MAIN_VITE_PLAUSIBLE_DOMAIN` set (the release workflow reads the
+`PLAUSIBLE_DOMAIN` variable). Each install sends `New install` once and
+`Daily active`, `Weekly active` and `Monthly active` at most once per period,
+with the app version and OS: no ID, nothing about designs or files. Read each
+goal's total, not its uniques, and keep the Plausible site's timezone on UTC.
+
 ## Connect an AI agent
 
 Open the app and click **Connect AI**. The app runs a local MCP server at
