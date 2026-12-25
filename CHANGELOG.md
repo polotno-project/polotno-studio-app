@@ -3,6 +3,12 @@
 User-facing changes in each release of Polotno App. Downloads are on
 [GitHub Releases](https://github.com/polotno-project/polotno-studio-app/releases).
 
+## 0.3.7 — 2026-12-25
+
+### Changed
+
+- Polotno SDK update: `@polotno/pdf-export` 0.24.1 (from 0.23.0), `@polotno/pdf-import` 0.16.3 (from 0.16.1), `@polotno/schema` 0.16.0 (from 0.15.4), `@polotno/svg-import` 0.5.2 (from 0.5.1), `@polotno/video-export` 0.9.1 (from 0.8.1), `polotno` 4.28.1 (from 4.27.1).
+
 ## 0.3.5 — 2026-12-24
 
 ### Changed
